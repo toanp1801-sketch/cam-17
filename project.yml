@@ -1,0 +1,27 @@
+name: DualCam
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  HaishinKit:
+    url: https://github.com/shogo4405/HaishinKit.swift
+    exactVersion: 1.9.9
+targets:
+  DualCam:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: HaishinKit
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: Quay camera trước và sau
+        NSMicrophoneUsageDescription: Thu âm khi quay và live
+        NSPhotoLibraryAddUsageDescription: Lưu video đã quay
+    settings:
+      SWIFT_VERSION: "5.0"
+      TARGETED_DEVICE_FAMILY: "1"
